@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Pro unlocked - Statement Converter</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #f4f8f5; color: #17211b;
+         display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; }
+  .box { max-width: 420px; padding: 24px; }
+  h1 { color: #0f5132; font-size: 1.4rem; }
+  p { color: #5c6f63; }
+  a { color: #0f5132; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Pro unlocked</h1>
+  <p>Thank you. Redirecting you back to the converter…</p>
+  <p><a href="./">Click here if you are not redirected</a></p>
+</div>
+<script>
+  try { localStorage.setItem("skc_pro", "1"); } catch (e) {}
+  setTimeout(() => { location.href = "./#tool"; }, 1500);
+</script>
+</body>
+</html>
