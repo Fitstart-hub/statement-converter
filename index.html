@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f5132" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Statement Converter" />
+<title>Bank Statement to Excel Converter - Free, Private, In Your Browser</title>
+<meta name="description" content="Convert bank statement PDFs to Excel or CSV in seconds. 100% private: your file never leaves your device. Free for 3 conversions, then $9 once. No account, no upload, no subscription." />
+<meta name="robots" content="index, follow" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bank Statement to Excel Converter" />
+<meta property="og:description" content="Turn bank statement PDFs into clean Excel or CSV files. Private by design: everything runs in your browser." />
+<meta property="og:image" content="icon-512.svg" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bank Statement to Excel Converter",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Convert bank statement PDFs to Excel or CSV in your browser. Files never leave your device."
+}
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="6" y="6" width="36" height="36" rx="8" fill="#0f5132"/>
+      <path d="M15 17h18M15 24h18M15 31h11" stroke="#d8f3e5" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="brand-name">Statement Converter</p>
+      <p class="brand-tag">Bank statement PDF to Excel, privately</p>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <h1>Convert a bank statement PDF to Excel or CSV</h1>
+    <p class="hero-sub">Drop your statement, get a clean spreadsheet of every transaction.
+      Your file is processed entirely on your device and is never uploaded anywhere.</p>
+    <a class="btn btn-primary btn-hero" href="#tool">Convert a statement</a>
+    <p class="hero-note">Free for 3 conversions &middot; no account &middot; works offline</p>
+  </section>
+
+  <!-- ============ TOOL ============ -->
+  <section id="tool" class="card tool-card">
+    <div id="dropzone" class="dropzone" role="button" tabindex="0"
+         aria-label="Drop a bank statement PDF here or press Enter to choose a file">
+      <svg viewBox="0 0 48 48" class="dz-icon" aria-hidden="true">
+        <path d="M24 32V14m0 0l-8 8m8-8l8 8" stroke="#0f5132" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 36h28" stroke="#9db8ab" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <p class="dz-main">Drop your bank statement PDF here</p>
+      <p class="dz-sub">or <span class="dz-browse">choose a file</span> from your device</p>
+      <p class="dz-privacy">Nothing is uploaded. Conversion happens in this tab.</p>
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+    </div>
+    <p class="sample-line">No statement at hand? <button type="button" id="sampleBtn" class="linkbtn">Try a sample statement</button> (does not use a free conversion)</p>
+
+    <div id="status" class="status" hidden></div>
+
+    <div id="results" class="results" hidden>
+      <div class="results-head">
+        <div>
+          <h2 id="resTitle">Statement converted</h2>
+          <p id="resStats" class="res-stats"></p>
+        </div>
+        <span id="resBadge" class="badge"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="previewTable">
+          <thead>
+            <tr><th>#</th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th></tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <p id="previewNote" class="preview-note"></p>
+      <div class="export-row">
+        <button type="button" id="csvBtn" class="btn btn-primary">Download CSV</button>
+        <button type="button" id="xlsxBtn" class="btn btn-primary">Download Excel (.xlsx)</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost">Convert another</button>
+      </div>
+      <p id="freeNote" class="free-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how" class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Drop the PDF.</strong> The statement is read locally by your own browser, like opening it in a viewer.</li>
+      <li><strong>Check the preview.</strong> Every transaction lands in a dated, amount-checked table. When the statement has a running balance, we verify the math and tell you if it adds up.</li>
+      <li><strong>Download CSV or Excel.</strong> One clean file, ready for your accountant, bookkeeping app, or tax prep.</li>
+    </ol>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section id="privacy" class="card">
+    <h2>Private by design</h2>
+    <ul class="ticks">
+      <li>Your statement never leaves your device. There is no upload button because there is no server to upload to.</li>
+      <li>Works offline. Once the page loads, you can turn off the internet and keep converting.</li>
+      <li>No account, no email, no tracking pixels, no analytics on your files.</li>
+      <li>Close the tab and everything is gone. We could not see your data if we wanted to.</li>
+    </ul>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" class="card">
+    <h2>Simple pricing</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul>
+          <li>3 full conversions</li>
+          <li>CSV and Excel export</li>
+          <li>Balance verification</li>
+          <li>No signup</li>
+        </ul>
+      </div>
+      <div class="plan plan-pro">
+        <h3>Pro</h3>
+        <p class="price">$9 <span class="price-note">once, forever</span></p>
+        <ul>
+          <li>Unlimited conversions</li>
+          <li>CSV and Excel export</li>
+          <li>Balance verification</li>
+          <li>Every future improvement included</li>
+          <li>No subscription, ever</li>
+        </ul>
+        <button type="button" id="buyBtn" class="btn btn-primary">Unlock Pro - $9</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="card">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Which banks are supported?</summary>
+      <p>Any bank whose PDF statements use a standard transaction table with dates and amounts. The converter detects the column layout automatically, including multi-account statements. If your statement does not convert cleanly, the preview tells you instead of giving you a broken file.</p>
+    </details>
+    <details>
+      <summary>Does it work with scanned statements?</summary>
+      <p>Not yet. The converter reads digital PDFs (the ones you download from online banking). Scanned or photographed statements need OCR, which is on the roadmap.</p>
+    </details>
+    <details>
+      <summary>What does the spreadsheet contain?</summary>
+      <p>One row per transaction: date, description, signed amount, balance (when the statement shows one), and the account section for multi-account statements.</p>
+    </details>
+    <details>
+      <summary>Is it really private?</summary>
+      <p>Yes. The conversion code runs in your browser tab, not on a server. You can load the page, disconnect from the internet, and it still works. Your file is never transmitted.</p>
+    </details>
+    <details>
+      <summary>Why $9 once instead of a subscription?</summary>
+      <p>Because subscriptions for a tool you use a few times a year are annoying. Pay once, convert forever.</p>
+    </details>
+    <details>
+      <summary>What if it fails on my statement?</summary>
+      <p>Free conversions are only counted when a transaction table is actually found, so a failed attempt costs you nothing. If Pro ever fails you on a standard digital statement, reply to your Paddle receipt for a refund.</p>
+    </details>
+  </section>
+</main>
+
+<!-- ============ PAYWALL MODAL ============ -->
+<div id="paywall" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <h2 id="pwTitle">You have used your 3 free conversions</h2>
+    <p>Unlock unlimited conversions for <strong>$9, once</strong>. No subscription, no account, and your files still never leave your device.</p>
+    <div class="modal-actions">
+      <button type="button" id="pwBuy" class="btn btn-primary">Unlock Pro - $9</button>
+      <button type="button" id="pwClose" class="btn btn-ghost">Not now</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>A <a href="https://subkiller.xyz">subkiller.xyz</a> tool. Built for people who would rather not hand their bank statements to a stranger's server.</p>
+  <p class="foot-fine">Conversion runs 100% in your browser. Digital PDFs only; scanned statements are not supported yet.</p>
+</footer>
+
+<script src="xlsx.js"></script>
+<script src="extractor.js"></script>
+<script type="module" src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+</script>
+</body>
+</html>
