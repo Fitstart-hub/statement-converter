@@ -165,6 +165,9 @@ async function processFile(file) {
 /* ---------- exports ---------- */
 function csvEscape(s) {
   s = String(s);
+  // Block spreadsheet formula injection: a text cell starting with = + - @ or tab
+  // would run as a formula when the CSV is opened in Excel/Sheets.
+  if (/^[=+\-@\t]/.test(s)) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
@@ -245,6 +248,14 @@ async function buyPro() {
     paddle.Checkout.open({
       items: [{ priceId: CONFIG.proPriceId, quantity: 1 }],
       settings: { successUrl: location.href.replace(/[^/]*$/, "") + "pro-success.html", displayMode: "overlay", theme: "light" },
+      eventCallback: function (ev) {
+        if (ev && ev.name === "checkout.completed") {
+          try { localStorage.setItem(CONFIG.proKey, "1"); } catch (e) {}
+          hidePaywall();
+          setStatus("Pro unlocked - unlimited conversions. Thank you!", "ok");
+          const fn = $("freeNote"); if (fn) fn.textContent = "Pro unlocked - unlimited conversions.";
+        }
+      },
     });
   } catch (e) {
     setStatus("Could not load the checkout. Check your connection and try again.", "err");
