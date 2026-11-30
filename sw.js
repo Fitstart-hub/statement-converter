@@ -1,9 +1,8 @@
 /* Statement Converter service worker: cache-first app shell, full offline support. */
-const CACHE = "skc-v1";
+const CACHE = "skc-v2";
 const ASSETS = [
   "./", "index.html", "styles.css", "app.js", "extractor.js", "xlsx.js",
-  "lib/pdf.min.mjs", "lib/pdf.worker.min.mjs",
-  "manifest.json", "icon-192.svg", "icon-512.svg", "sample-statement.pdf",
+  "manifest.json", "icon-192.svg", "icon-512.svg", "pro-success.html",
 ];
 
 self.addEventListener("install", (e) => {
