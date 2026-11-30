@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /statement-converter/pro-success.html
+
+Sitemap: https://fitstart-hub.github.io/statement-converter/sitemap.xml
